@@ -1,171 +1,254 @@
 # PyDockerDeploy
 
-PyDockerDeploy is a containerized FastAPI application designed for easy deployment and development using Docker and Docker Compose. It integrates PostgreSQL for persistent data storage and provides a production-ready backend setup.
+> **A production-grade Python deployment platform for building, containerizing, testing, and deploying applications using Docker, Docker Compose, CI/CD, and automated deployment workflows.**
 
-## Features
+PyDockerDeploy is an open-source DevOps toolkit that simplifies the deployment lifecycle of Python applications. It helps developers automate container creation, environment configuration, deployment pipelines, monitoring, and production releases using modern Docker-based workflows.
 
-* FastAPI backend
-* Dockerized application
-* Docker Compose orchestration
-* PostgreSQL database integration
-* Environment variable configuration
-* Automatic service networking
-* Health checks and container management
-* Scalable deployment structure
+Whether you're deploying a personal project, a microservice, or an enterprise application, PyDockerDeploy provides a modular and extensible foundation for production-ready deployments.
 
-## Tech Stack
+---
+
+# Vision
+
+Build a complete deployment platform that enables developers to package, deploy, monitor, and maintain Python applications with minimal manual effort.
+
+---
+
+# Key Features
+
+## Project Initialization
+
+* Project scaffolding
+* Environment configuration
+* Template generation
+* Deployment profiles
+
+---
+
+## Docker Automation
+
+* Dockerfile generation
+* Multi-stage builds
+* Docker image optimization
+* Image versioning
+* Build automation
+
+---
+
+## Docker Compose
+
+* Compose file generation
+* Multi-service deployments
+* Environment-specific configurations
+* Service dependency management
+
+---
+
+## Deployment Engine
+
+* Local deployment
+* Remote deployment
+* SSH deployment
+* Zero-downtime deployment
+* Deployment rollback
+* Release management
+
+---
+
+## CI/CD Automation
+
+* GitHub Actions integration
+* Automated testing
+* Automated builds
+* Continuous deployment
+* Release pipelines
+
+---
+
+## Monitoring
+
+* Container health checks
+* Deployment status
+* Resource monitoring
+* Application logs
+* Error reporting
+
+---
+
+## Security
+
+* Environment variable management
+* Secret management
+* Secure deployment practices
+* Docker image validation
+
+---
+
+## Cloud Deployment
+
+* Linux VPS
+* Docker Compose Servers
+* AWS EC2
+* Microsoft Azure
+* Google Cloud Platform
+* DigitalOcean
+
+---
+
+# Planned Architecture
+
+```text
+pydockerdeploy/
+│
+├── cli/
+├── docker/
+├── compose/
+├── deployment/
+├── monitoring/
+├── cloud/
+├── security/
+├── configuration/
+├── templates/
+├── utils/
+├── tests/
+├── examples/
+├── docs/
+└── scripts/
+```
+
+---
+
+# Roadmap
+
+## M1 — Project Foundation
+
+* Repository structure
+* CLI architecture
+* Configuration system
+* Logging
+* Documentation
+
+---
+
+## M2 — Docker Automation
+
+* Dockerfile generator
+* Image builder
+* Build optimization
+* Multi-stage builds
+
+---
+
+## M3 — Docker Compose Management
+
+* Compose generator
+* Service configuration
+* Network management
+* Volume management
+
+---
+
+## M4 — Deployment Engine
+
+* Local deployment
+* Remote deployment
+* SSH deployment
+* Rollback support
+
+---
+
+## M5 — CI/CD Integration
+
+* GitHub Actions
+* Automated testing
+* Build automation
+* Deployment workflows
+
+---
+
+## M6 — Monitoring & Logging
+
+* Health monitoring
+* Deployment logs
+* Resource usage
+* Alerting support
+
+---
+
+## M7 — Cloud Deployment
+
+* AWS EC2
+* Azure VM
+* Google Cloud VM
+* DigitalOcean
+* Linux VPS deployment
+
+---
+
+## M8 — Production Release v1.0
+
+* Performance optimization
+* Security improvements
+* Documentation
+* Integration testing
+* Stable release
+
+---
+
+# Technology Stack
+
+## Core
 
 * Python
-* FastAPI
+
+## Containerization
+
 * Docker
 * Docker Compose
-* PostgreSQL
-* SQLAlchemy
-* Uvicorn
 
-## Project Structure
+## DevOps
 
-```text
-PyDockerDeploy/
-│
-├── app/
-│   ├── main.py
-│   ├── models.py
-│   ├── database.py
-│   ├── schemas.py
-│   └── routes.py
-│
-├── docker-compose.yml
-├── Dockerfile
-├── requirements.txt
-├── .env
-│
-└── README.md
-```
+* GitHub Actions
+* YAML
 
-## Architecture
+## Infrastructure
 
-```text
-Client
-   │
-   ▼
-FastAPI Container
-   │
-   ▼
-PostgreSQL Container
-```
+* Linux
+* SSH
+* Nginx
 
-## Docker Setup
+---
 
-### Dockerfile
+# Project Goals
 
-```dockerfile
-FROM python:3.11-slim
+* Production-ready deployment workflows
+* Reusable deployment automation
+* Modular architecture
+* Developer-friendly CLI
+* Secure deployment practices
+* Automated CI/CD pipelines
+* Scalable cloud deployments
 
-WORKDIR /app
+---
 
-COPY requirements.txt .
+# Contributing
 
-RUN pip install -r requirements.txt
+Contributions are welcome.
 
-COPY . .
+You can contribute by:
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
-```
+* Improving deployment workflows
+* Adding cloud deployment providers
+* Enhancing Docker automation
+* Improving documentation
+* Writing tests
+* Optimizing performance
+* Fixing bugs
 
-### docker-compose.yml
+Please check the Issues page before starting work.
 
-```yaml
-version: '3.9'
+---
 
-services:
-  api:
-    build: .
-    ports:
-      - "8000:8000"
-    depends_on:
-      - db
-    environment:
-      DATABASE_URL: postgresql://postgres:password@db:5432/appdb
+# License
 
-  db:
-    image: postgres:16
-    environment:
-      POSTGRES_DB: appdb
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: password
-    ports:
-      - "5432:5432"
-```
-
-## Installation
-
-Clone repository:
-
-```bash
-git clone https://github.com/your-username/pydockerdeploy.git
-cd pydockerdeploy
-```
-
-Build containers:
-
-```bash
-docker-compose build
-```
-
-Start services:
-
-```bash
-docker-compose up -d
-```
-
-View running containers:
-
-```bash
-docker ps
-```
-
-Stop services:
-
-```bash
-docker-compose down
-```
-
-## API Documentation
-
-After deployment:
-
-```text
-http://localhost:8000/docs
-```
-
-Interactive Swagger documentation will be available.
-
-## Environment Variables
-
-```env
-DATABASE_URL=postgresql://postgres:password@db:5432/appdb
-```
-
-## Future Improvements
-
-* CI/CD pipeline integration
-* Nginx reverse proxy
-* HTTPS support
-* Redis caching
-* Automated database migrations
-* Kubernetes deployment
-* Monitoring and logging
-
-## Learning Outcomes
-
-* FastAPI development
-* Docker containerization
-* Docker Compose orchestration
-* PostgreSQL integration
-* Environment configuration
-* Backend deployment workflows
-
-## License
-
-MIT License.
+This project is licensed under the MIT License.
